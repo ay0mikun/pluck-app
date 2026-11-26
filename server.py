@@ -415,6 +415,7 @@ class Handler(BaseHTTPRequestHandler):
             "/sounds.mjs": ROOT / "sounds.mjs",
             "/sound-service.mjs": ROOT / "sound-service.mjs",
             "/hold-to-delete.mjs": ROOT / "hold-to-delete.mjs",
+            "/viewport.mjs": ROOT / "viewport.mjs",
             "/styles.css": ROOT / "styles.css",
             "/fonts.css": ROOT / "fonts.css",
             "/manifest.webmanifest": ROOT / "manifest.webmanifest",

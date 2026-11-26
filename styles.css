@@ -108,10 +108,6 @@ nav {
     background-color 150ms ease,
     color 150ms ease;
 }
-.primary {
-  color: #fefefe;
-  background: #262626;
-}
 .secondary {
   background: var(--surface);
   border-color: var(--line);
@@ -840,9 +836,6 @@ dialog:hover > .close {
 
 
 
-@media (max-width: 700px) {
-  .import-actions .primary { height: 40px; }
-}
 
 .detail-layout {
   display: grid;
@@ -993,13 +986,6 @@ dialog:hover > .close {
   font: 400 14px/18px Geist, sans-serif;
   letter-spacing: -0.21px;
   box-shadow: 0 12px 16px -4px #00000014, 0 4px 6px -2px #00000008;
-}
-.board-picker-panel h3 {
-  margin: 0;
-  padding: 12px 16px;
-  font: inherit;
-  font-weight: 500;
-  border-bottom: 1px solid #282828;
 }
 .board-options {
   max-height: 174px;
@@ -1296,12 +1282,6 @@ dialog,
   border: 0;
   box-shadow: none;
 }
-.board-drawer h3 {
-  padding: 16px 56px 16px 16px;
-  font-size: 16px;
-  font-weight: 450;
-  line-height: 21px;
-}
 .board-drawer .board-options { max-height: min(40dvh, 260px); }
 .board-drawer .board-options label {
   min-height: 40px;
@@ -1311,18 +1291,6 @@ dialog,
 }
 
 .board-drawer .board-create { height: 40px; }
-.board-drawer-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
 .board-drawer.closing { transform: translateY(16px); }
 .account-drawer {
   color: #b1b0ae;
@@ -1389,9 +1357,7 @@ dialog,
 }
 
 @media (max-width: 700px) {
-  .account-menu .menu-button { height: 40px; }
   .account-options { display: grid; gap: 0; }
-  #board-form .primary { height: 40px; }
   .delete-dialog .button { flex: 1; height: 40px; }
 }
 
@@ -1454,7 +1420,6 @@ dialog,
 .account-menu { border-radius: 18px; }
 
 @media (max-width: 700px) {
-  .edit-board-actions .button, #delete-board { height: 40px; }
   .gallery-content { padding-block: 8px 18.5px; }
   .gallery-meta { gap: 12px; min-height: 0; margin-bottom: 20px; letter-spacing: -.225px; }
   #item-count { font-size: 15px; }
@@ -1576,27 +1541,28 @@ dialog,
   background: transparent; color: #fefefe; pointer-events: none;
 }
 .toast-card {
-  position: absolute; top: 0; right: 0; width: max-content; max-width: 100%;
-  display: flex; align-items: center; gap: 10px; padding: 8px 20px 8px 8px;
-  background: #1a1a1a; border: 1px solid #282828; border-radius: 52px;
-  box-shadow: 0 6px 6px #00000059; font: 450 14px/normal Geist, sans-serif; letter-spacing: -.21px;
+  position: absolute; top: 0; left: 50%; translate: -50% 0;
+  width: 300px; min-height: 44px; max-width: 100%;
+  display: flex; align-items: center; gap: 10px; padding: 7px 8px;
+  background: #111; border: 1px solid #1c1c1c; border-radius: 12px;
+  box-shadow: 0 2px 12px -1px rgb(0 0 0 / 30%);
+  font: 400 14px/normal Geist, sans-serif; letter-spacing: -.21px;
   pointer-events: auto; touch-action: pan-y; transform-origin: top center;
   z-index: calc(4 - var(--toast-index));
   transform: translateY(calc(var(--toast-index) * 8px)) scale(calc(1 - var(--toast-index) * .04));
   transition: transform 180ms ease, opacity 160ms ease;
 }
-.toast-icon { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 30px; background: #242424; }
+.toast-icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 4px; background: #1a1a1a; }
 .toast-icon img { width: 16px; height: 16px; }
 .toast-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; text-box-trim: trim-both; text-box-edge: cap alphabetic; }
-.toast-close { position: absolute; top: -6px; right: -6px; opacity: 0; border: 1px solid #1f1f1f; border-radius: 50%; background: #171717; color: #b1b0ae; width: 20px; height: 20px; padding: 0; font-size: 16px; }
-.toast-card:is(:hover, :focus-within) .toast-close { opacity: 1; }
-.toast-close:hover { background: #242424; color: #fefefe; }
+.toast-close { display: grid; place-items: center; flex: none; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.toast-close img { display: block; width: 16px; height: 16px; transition: filter 150ms ease; }
+.toast-close:is(:hover, :focus-visible) img { filter: brightness(0) invert(1) brightness(.9960784314); }
 #toast:is(:hover, :focus-within) .toast-card { transform: translateY(var(--toast-offset)); }
 .toast-card.toast-leaving { opacity: 0; transform: translateY(-12px); pointer-events: none; }
 @starting-style { .toast-card { opacity: 0; transform: translateY(-12px); } }
 @media (max-width: 700px) {
   #toast { top: max(12px, env(safe-area-inset-top)); }
-  .toast-card { font-size: 13px; letter-spacing: -.195px; }
 }
 @media (prefers-reduced-motion: reduce) { .toast-card { transition: none; } }
 
@@ -1609,32 +1575,26 @@ dialog,
 /* Tactile feedback is limited to action buttons, never menu/select options. */
 @media (prefers-reduced-motion: no-preference) {
   :is(button.button, .auth-button, button.preview-control, button.close,
-      .board-drawer-close, .toast-close, #edit-board, #new-board) {
+      .toast-close, #edit-board, #new-board) {
     transition: scale 160ms cubic-bezier(.2,.8,.2,1), background-color 150ms ease, color 150ms ease;
   }
   @media (hover: hover) and (pointer: fine) {
     :is(button.button, .auth-button, button.preview-control, button.close,
-        .board-drawer-close, .toast-close, #edit-board, #new-board):not(:disabled):not([aria-disabled="true"]):not([data-muted]):hover {
+        .toast-close, #edit-board, #new-board):not(:disabled):not([aria-disabled="true"]):not([data-muted]):hover {
       scale: 1.01 .99;
     }
   }
   :is(button.button, .auth-button, button.preview-control, button.close,
-      .board-drawer-close, .toast-close, #edit-board, #new-board):not(:disabled):not([aria-disabled="true"]):not([data-muted]):active {
+      .toast-close, #edit-board, #new-board):not(:disabled):not([aria-disabled="true"]):not([data-muted]):active {
     scale: .98 .96;
     transition-duration: 90ms;
   }
 }
 
 /* Pill surfaces use circular end caps rather than the global superellipse. */
-.detail-boards span,
-.toast-card,
-.toast-icon {
-  border-radius: 9999px;
-  corner-shape: round;
-}
+.detail-boards span { border-radius: 9999px; corner-shape: round; }
 
 #toast { left: 50%; right: auto; translate: -50% 0; }
-.toast-card { left: 50%; right: auto; translate: -50% 0; }
 
 /* Shared popup layout: Figma 271/272. Keep fields and actions in normal flow. */
 :is(.import-dialog, .board-dialog, .delete-dialog) {
@@ -1663,7 +1623,7 @@ dialog,
 #import-board-picker summary { font-size: 14px; letter-spacing: -.21px; }
 :is(.form-status, #import-status):empty { display: none; }
 #board-form > .primary { justify-self: end; }
-.board-illustration { display: block; width: 64px; height: auto; justify-self: center; }
+
 .edit-board-actions { justify-content: end; }
 .edit-board-actions .button { flex: none; padding-inline: 12px; }
 .board-danger { margin-top: 24px; padding: 24px 0 0; border-top: 1px solid #1a1a1a; gap: 12px; }
@@ -1739,16 +1699,6 @@ dialog,
   box-shadow: 0 0 0 1px #fff, inset 0 2px 5px rgb(0 0 0 / 18%);
 }
 
-/* Confirmation and error toasts share the same geometry and visible dismissal. */
-.toast-card {
-  width: 300px; min-height: 44px; max-width: 100%; padding: 7px 8px; gap: 10px;
-  border: 1px solid #1c1c1c; border-radius: 12px; background: #111;
-  box-shadow: 0 2px 12px -1px rgb(0 0 0 / 30%);
-  font: 400 14px/normal Geist, sans-serif;
-}
-.toast-icon { width: 28px; height: 28px; border-radius: 4px; background: #1a1a1a; }
-.toast-close { position: static; flex: none; width: 16px; height: 16px; opacity: 1; border: 0; border-radius: 0; background: transparent; }
-.toast-close img { display: block; width: 16px; height: 16px; }
 @media (max-width: 700px) {
   :is(.import-dialog, .board-dialog, .delete-dialog) { padding: 20px; border-radius: 40px; }
   :is(#edit-board-dialog, .delete-dialog) { padding: 24px; }
@@ -1760,7 +1710,7 @@ dialog,
   :is(#confirm-delete, #delete-board) { height: 38px; }
 }
 #board-form { display: grid; }
-.board-illustration { height: 68.522px; object-fit: contain; }
+
 #board-form .primary { font-weight: 450; }
 #import-form .import-actions .primary { width: auto; justify-self: end; }
 @media (max-width: 700px) {
@@ -1803,3 +1753,69 @@ html[data-keyboard] :is(input, textarea, select, summary):focus-visible {
   /* Enlarge dismissal targets while preserving the toast's visual layout. */
   .toast-close { display: grid; place-items: center; width: 38px; height: 38px; margin: -5px -11px; }
 }
+
+/* Layered Figma illustrations: reserve the exact canvas while children move. */
+.illustration { position: relative; margin-inline: auto; flex: none; transition: translate 260ms ease; }
+.folder-illustration { width: 92px; height: 80px; margin-bottom: 28px; }
+.folder-back { position: absolute; left: -1.6999px; top: -2.216px; }
+.folder-sheet { position: absolute; width: 72px; height: 64px; }
+.folder-sheet > span { display: block; width: 72px; height: 64px; border-radius: 4px; transform-origin: top left; }
+.sheet-one { left: 3.4588px; top: 15.9289px; }
+.sheet-one > span { background: #999; transform: rotate(-3deg); }
+.sheet-two { left: 16.6401px; top: 12.1594px; }
+.sheet-two > span { background: #ccc; transform: rotate(3deg); }
+.sheet-three { left: 10px; top: 12px; }
+.sheet-three > span { background: #e5e5e5; }
+.folder-front { position: absolute; left: 0; top: 32px; width: 92px; height: 48px; background: #333; border: 1.48px solid #363636; border-radius: 5.92px; box-shadow: 0 1.48px 2.96px rgb(0 0 0 / 30%); }
+.folder-slot { position: absolute; left: 6px; top: 68px; width: 24px; height: 6px; background: #1a1a1a; border-radius: 6px; box-shadow: inset 0 2px 4px rgb(0 0 0 / 50%); }
+.board-illustration { width: 131.544px; height: 80px; justify-self: center; }
+.illustration-board { position: absolute; top: 0; left: 0; width: 102.4871px; height: 68.3248px; transform-origin: top left; }
+.illustration-board img { position: absolute; left: -3.95px; top: -2.37px; }
+.board-back { transform: translate(0, 5.3636px) rotate(-3deg); z-index: 1; }
+.board-middle { transform: translate(29.1975px, 4.2698px) rotate(3deg); z-index: 2; }
+.board-front { transform: translate(14.5285px, 11.6751px); z-index: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  .folder-sheet { animation: folder-sheet-bob 6.3s cubic-bezier(.45,0,.25,1) infinite; }
+  .sheet-two { animation-delay: 2.1s; }
+  .sheet-three { animation-delay: 4.2s; }
+  .illustration-board { animation: board-stack-cycle 7.2s cubic-bezier(.45,0,.25,1) infinite; }
+  .board-back { animation-delay: -2.4s; }
+  .board-middle { animation-delay: -4.8s; }
+  @media (hover: hover) and (pointer: fine) {
+    .illustration:hover { translate: 0 -3px; }
+  }
+}
+@keyframes folder-sheet-bob {
+  0%, 8%, 28%, 100% { transform: translateY(0); }
+  18% { transform: translateY(-7px); }
+}
+@keyframes board-stack-cycle {
+  0%, 25%, 100% { transform: translate(14.5285px, 11.6751px) rotate(0deg); z-index: 3; }
+  29% { transform: translate(8px, -4px) rotate(-2deg); z-index: 3; }
+  33.333%, 58.333% { transform: translate(0, 5.3636px) rotate(-3deg); z-index: 1; }
+  62% { transform: translate(22px, -4px) rotate(2deg); z-index: 1; }
+  66.667%, 91.667% { transform: translate(29.1975px, 4.2698px) rotate(3deg); z-index: 2; }
+  95% { transform: translate(32px, -4px) rotate(2deg); z-index: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .illustration { transition: none; } }
+
+/* Follow the keyboard's visible viewport without changing drawer spacing. */
+@media (max-width: 700px) {
+  :is(.import-dialog, .board-dialog, .delete-dialog, .board-drawer) {
+    bottom: calc(var(--keyboard-inset, 0px) + max(16px, env(safe-area-inset-bottom)));
+    max-height: calc(var(--visible-height, 100dvh) - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-behavior: auto;
+  }
+}
+
+/* The trailing action stays reachable while overflowing board tabs scroll past. */
+#new-board {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  background: #111;
+  box-shadow: -6px 0 8px #111;
+}
+.filters { scroll-padding-inline: var(--workspace-gutter) calc(var(--workspace-gutter) + 46px); }

@@ -125,6 +125,7 @@
     </style>
     <link rel="modulepreload" href="sounds.mjs" />
     <link rel="modulepreload" href="sound-service.mjs" />
+    <link rel="modulepreload" href="viewport.mjs" />
     <link rel="icon" href="assets/pluck-logo.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="600x600" href="assets/pluck-app-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -259,6 +260,13 @@
           aria-label="Saved designs"
         ></div>
         <div id="empty-state" class="empty-state" hidden data-node-id="38:2096">
+          <div class="illustration folder-illustration" aria-hidden="true">
+            <img class="folder-back" src="assets/illustration-folder-back.svg" alt="" />
+            <span class="folder-sheet sheet-one"><span></span></span>
+            <span class="folder-sheet sheet-two"><span></span></span>
+            <span class="folder-sheet sheet-three"><span></span></span>
+            <span class="folder-front"></span><span class="folder-slot"></span>
+          </div>
           <h1>Add your first design from X</h1>
           <p>Paste a tweet link to save your first design.</p>
           <button class="button secondary" id="empty-add">
@@ -276,17 +284,6 @@
         </button>
       </header>
       <form id="import-form" autocomplete="off" novalidate>
-        <div class="input-field import-board-field">
-          <label id="import-board-label">Save to a board</label>
-          <details id="import-board-picker" class="board-picker">
-            <summary class="preview-control" aria-labelledby="import-board-label import-board-name"><span id="import-board-name">Select board</span><img src="assets/preview-chevron.svg" width="16" height="16" alt="" /></summary>
-            <div class="board-picker-panel">
-              <div class="board-options" role="group" aria-label="Save to a board"></div>
-              <div class="board-picker-footer"><button class="board-create" type="button"><img src="assets/board-add.svg" width="16" height="16" alt="" />Create new board</button></div>
-            </div>
-          </details>
-          <p id="import-board-error" role="alert" hidden>Select a board!</p>
-        </div>
         <div class="input-field">
           <label for="tweet-url">Link to X post</label>
           <div class="import-input input-shell">
@@ -297,6 +294,17 @@
             <img src="assets/import-error.svg" alt="" hidden />
           </div>
           <p id="import-error" role="alert" hidden></p>
+        </div>
+        <div class="input-field import-board-field">
+          <label id="import-board-label">Save to a board</label>
+          <details id="import-board-picker" class="board-picker">
+            <summary class="preview-control" aria-labelledby="import-board-label import-board-name"><span id="import-board-name">Select board</span><img src="assets/preview-chevron.svg" width="16" height="16" alt="" /></summary>
+            <div class="board-picker-panel">
+              <div class="board-options" role="group" aria-label="Save to a board"></div>
+              <div class="board-picker-footer"><button class="board-create" type="button"><img src="assets/board-add.svg" width="16" height="16" alt="" />Create new board</button></div>
+            </div>
+          </details>
+          <p id="import-board-error" role="alert" hidden>Select a board!</p>
         </div>
         <div class="import-actions">
           <button type="submit" class="button primary" data-muted>
@@ -315,7 +323,11 @@
         </button>
       </header>
       <form id="board-form" novalidate>
-        <img class="board-illustration" src="assets/create-board.png" width="64" height="69" alt="" />
+        <div class="illustration board-illustration" aria-hidden="true">
+          <span class="illustration-board board-back"><img src="assets/illustration-board-back.svg" alt="" /></span>
+          <span class="illustration-board board-middle"><img src="assets/illustration-board-middle.svg" alt="" /></span>
+          <span class="illustration-board board-front"><img src="assets/illustration-board-front.svg" alt="" /></span>
+        </div>
         <div class="input-field">
           <label for="board-name">What would you like to name your board?</label>
           <div class="input-shell">

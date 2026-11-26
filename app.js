@@ -1,5 +1,8 @@
 import { sound } from './sounds.mjs';
 import { bindHold } from './hold-to-delete.mjs';
+import { watchViewport } from './viewport.mjs';
+
+watchViewport();
 
 const $ = (selector) => document.querySelector(selector);
 const escapeHTML = (value) =>
@@ -547,7 +550,6 @@ accountButton.addEventListener("click", (event) => {
 });
 accountDrawer.addEventListener("close", () => {
   accountMenu.append(...accountContents);
-  accountDrawer.querySelector(".board-drawer-close")?.remove();
   accountButton.setAttribute("aria-expanded", "false");
   if (useTouchFocus() && document.activeElement === accountButton) accountButton.blur();
 });

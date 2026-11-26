@@ -23,7 +23,9 @@ class DeploymentTests(unittest.TestCase):
             self.assertIn("static/sounds.mjs", files)
             self.assertIn("static/sound-service.mjs", files)
             self.assertIn("static/hold-to-delete.mjs", files)
-            self.assertIn("static/assets/create-board.png", files)
+            self.assertIn("static/viewport.mjs", files)
+            for illustration in ("folder-back", "board-back", "board-middle", "board-front"):
+                self.assertIn(f"static/assets/illustration-{illustration}.svg", files)
             self.assertIn("static/assets/toast-close.svg", files)
             self.assertIn("static/assets/uisfx.js", files)
             self.assertIn("static/assets/uisfx-LICENSE.txt", files)

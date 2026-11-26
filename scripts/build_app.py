@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_FILES = ("index.html", "app.js", "sounds.mjs", "sound-service.mjs", "hold-to-delete.mjs", "styles.css", "fonts.css", "manifest.webmanifest")
+PUBLIC_FILES = ("index.html", "app.js", "sounds.mjs", "sound-service.mjs", "hold-to-delete.mjs", "viewport.mjs", "styles.css", "fonts.css", "manifest.webmanifest")
 
 
 def build(destination, api_origin):
