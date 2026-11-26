@@ -1,0 +1,79 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="99.3997" height="87.3999" viewBox="0 0 99.3997 87.3999" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1">
+<g id="Vector 6" filter="url(#filter0_ddi_0_11)">
+<path d="M84.2282 82.2199H15.1714C11.856 82.2199 10.1983 82.2199 8.93203 81.5747C7.81815 81.0072 6.91255 80.1015 6.345 78.9877C5.69979 77.7214 5.69979 76.0637 5.69979 72.7483V11.6915C5.69979 8.37615 5.69979 6.71846 6.345 5.45216C6.91255 4.33829 7.81815 3.43268 8.93203 2.86513C10.1983 2.21992 11.856 2.21992 15.1714 2.21992H30.3798C31.935 2.21992 32.7126 2.21992 33.4379 2.40642C34.0807 2.57172 34.6912 2.84394 35.2437 3.21171C35.8672 3.62666 36.3868 4.20515 37.426 5.36212L37.4261 5.36215L41.1701 9.53031C42.2094 10.6873 42.729 11.2658 43.3525 11.6807C43.905 12.0485 44.5155 12.3207 45.1583 12.486C45.8836 12.6725 46.6612 12.6725 48.2164 12.6725H84.2282C87.5436 12.6725 89.2012 12.6725 90.4675 13.3177C91.5814 13.8853 92.487 14.7909 93.0546 15.9048C93.6998 17.1711 93.6998 18.8288 93.6998 22.1441V72.7483C93.6998 76.0637 93.6998 77.7214 93.0546 78.9877C92.487 80.1015 91.5814 81.0072 90.4675 81.5747C89.2012 82.2199 87.5436 82.2199 84.2282 82.2199Z" fill="#292929" stroke-width="1.47994" stroke="url(#paint0_linear_0_11)"/>
+</g>
+<g class="folder-sheet sheet-1"><rect id="Rectangle 11" x="7.1586" y="18.1488" width="72" height="64" rx="4" transform="rotate(-3 7.1586 18.1488)" fill="#999999"/></g>
+<g class="folder-sheet sheet-2"><rect id="Rectangle 12" x="20.3399" y="14.3793" width="72" height="64" rx="4" transform="rotate(3 20.3399 14.3793)" fill="#CCCCCC"/></g>
+<g class="folder-sheet sheet-3"><rect id="Rectangle 13" x="13.6998" y="14.2201" width="72" height="64" rx="4" fill="#E6E6E6"/></g>
+<g id="Rectangle 14" filter="url(#filter1_d_0_11)">
+<path d="M3.69984 43.6918C3.69984 40.3764 3.69984 38.7187 4.34506 37.4524C4.9126 36.3385 5.81821 35.4329 6.93208 34.8654C8.19839 34.2201 9.85607 34.2201 13.1714 34.2201H86.2282C89.5436 34.2201 91.2013 34.2201 92.4676 34.8654C93.5815 35.4329 94.4871 36.3385 95.0546 37.4524C95.6998 38.7187 95.6998 40.3764 95.6998 43.6917V72.7485C95.6998 76.0639 95.6998 77.7216 95.0546 78.9879C94.4871 80.1018 93.5815 81.0074 92.4676 81.5749C91.2013 82.2201 89.5436 82.2201 86.2282 82.2201H13.1714C9.85607 82.2201 8.19839 82.2201 6.93208 81.5749C5.81821 81.0074 4.9126 80.1018 4.34506 78.9879C3.69984 77.7216 3.69984 76.0639 3.69984 72.7485V43.6918Z" fill="#333333" stroke-width="1.47994" stroke="url(#paint1_linear_0_11)"/>
+</g>
+<g id="Rectangle 15" filter="url(#filter2_i_0_11)">
+<rect x="9.69982" y="70.2197" width="24" height="6" rx="3" fill="#1A1A1A"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_ddi_0_11" x="1.99994" y="5.96046e-08" width="95.3997" height="87.3997" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="1.47994" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_0_11"/>
+<feOffset/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.24 0 0 0 0 0.24 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_11"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1.47994"/>
+<feGaussianBlur stdDeviation="1.47994"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_11" result="effect2_dropShadow_0_11"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_11" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="4"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.24 0"/>
+<feBlend mode="normal" in2="shape" result="effect3_innerShadow_0_11"/>
+</filter>
+<filter id="filter1_d_0_11" x="-5.96046e-08" y="32.0002" width="99.3997" height="55.3997" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1.47994"/>
+<feGaussianBlur stdDeviation="1.47994"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_11"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_11" result="shape"/>
+</filter>
+<filter id="filter2_i_0_11" x="9.69982" y="70.2197" width="24" height="8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_11"/>
+</filter>
+<linearGradient id="paint0_linear_0_11" x1="49.6998" y1="2.21992" x2="49.6998" y2="82.2199" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2B2B2B"/>
+<stop offset="1" stop-color="#3D3D3D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_11" x1="49.6998" y1="34.2201" x2="49.6998" y2="82.2201" gradientUnits="userSpaceOnUse">
+<stop stop-color="#363636"/>
+<stop offset="1" stop-color="#3B3B3B"/>
+</linearGradient>
+</defs>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .folder-sheet { animation: sheet-lift 6.3s cubic-bezier(.45,0,.25,1) infinite; }
+  .sheet-2 { animation-delay: 2.1s; }
+  .sheet-3 { animation-delay: 4.2s; }
+}
+@keyframes sheet-lift {
+  0%, 8%, 28%, 100% { transform: translateY(0); }
+  18% { transform: translateY(-4px); }
+}
+</style>
+</svg>
