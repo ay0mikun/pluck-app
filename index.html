@@ -226,9 +226,6 @@
       </header>
       <div id="account-menu" class="account-menu" popover aria-label="Account menu">
         <div class="account-options">
-          <button id="upload-design" class="menu-button account-upload" type="button" disabled>
-            <span>Upload image</span><span class="coming-soon-badge">coming soon</span>
-          </button>
           <a class="menu-button" href="https://github.com/ay0mikun/pluck-app/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a>
         </div>
         <div class="account-footer">
@@ -279,17 +276,6 @@
         </button>
       </header>
       <form id="import-form" autocomplete="off" novalidate>
-        <div class="input-field">
-          <label for="tweet-url">Link to X post</label>
-          <div class="import-input input-shell">
-            <input id="tweet-url" type="url" autocomplete="off"
-              autocapitalize="off" autocorrect="off" spellcheck="false"
-              placeholder="https://x.com/examplepost" maxlength="2000"
-              aria-describedby="import-error import-status" required />
-            <img src="assets/import-error.svg" alt="" hidden />
-          </div>
-          <p id="import-error" role="alert" hidden></p>
-        </div>
         <div class="input-field import-board-field">
           <label id="import-board-label">Save to a board</label>
           <details id="import-board-picker" class="board-picker">
@@ -300,6 +286,17 @@
             </div>
           </details>
           <p id="import-board-error" role="alert" hidden>Select a board!</p>
+        </div>
+        <div class="input-field">
+          <label for="tweet-url">Link to X post</label>
+          <div class="import-input input-shell">
+            <input id="tweet-url" type="url" autocomplete="off"
+              autocapitalize="off" autocorrect="off" spellcheck="false"
+              placeholder="https://x.com/examplepost" maxlength="2000"
+              aria-describedby="import-error import-status" required />
+            <img src="assets/import-error.svg" alt="" hidden />
+          </div>
+          <p id="import-error" role="alert" hidden></p>
         </div>
         <div class="import-actions">
           <button type="submit" class="button primary" data-muted>
@@ -318,6 +315,7 @@
         </button>
       </header>
       <form id="board-form" novalidate>
+        <img class="board-illustration" src="assets/create-board.png" width="64" height="69" alt="" />
         <div class="input-field">
           <label for="board-name">What would you like to name your board?</label>
           <div class="input-shell">
@@ -339,10 +337,10 @@
       <header class="import-header"><h2 id="edit-board-title">Edit board</h2><button class="close" type="button" aria-label="Close edit board" autofocus><img src="assets/import-close.svg" alt="" /></button></header>
       <form id="edit-board-form" novalidate>
         <div class="input-field"><label for="edit-board-name">Board name</label><div class="input-shell"><input id="edit-board-name" name="name" autocomplete="off" spellcheck="false" aria-describedby="edit-board-count edit-board-error" required /><span class="input-count" id="edit-board-count"></span></div><p id="edit-board-error" role="alert" hidden></p></div>
-        <div class="edit-board-actions"><button class="button secondary" id="cancel-edit-board" type="button">Cancel</button><button class="button primary" type="submit" disabled><img class="auth-loader" src="assets/login-loader.svg" width="16" height="16" alt="" hidden /><span>Save</span></button></div>
+        <div class="edit-board-actions"><button class="button secondary" id="cancel-edit-board" type="button">Cancel</button><button class="button primary" type="submit" disabled><img class="auth-loader" src="assets/login-loader.svg" width="16" height="16" alt="" hidden /><span>Save changes</span></button></div>
         <p class="form-status" role="status"></p>
       </form>
-      <div class="board-danger"><p>Danger zone</p><button id="delete-board" class="button" type="button">Delete board</button><p>Deleting this board also removes the designs saved in it. This can’t be undone.</p></div>
+      <div class="board-danger"><p>Delete collection</p><button id="delete-board" class="button hold-delete" type="button">Hold to delete board</button><p>Deleting this board also removes the designs saved in it. This can’t be undone.</p></div>
     </dialog>
     <dialog
       id="detail-dialog"
@@ -353,7 +351,7 @@
     </dialog>
     <dialog id="confirm-dialog" class="delete-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description">
       <header class="import-header">
-        <h2 id="confirm-title">Delete image?</h2>
+        <h2 id="confirm-title">Remove from library?</h2>
         <button class="close" type="button" aria-label="Close dialog" autofocus>
           <img src="assets/import-close.svg" alt="" />
         </button>
@@ -361,8 +359,7 @@
       <div class="delete-body">
         <p id="confirm-description"></p>
         <div class="confirm-actions">
-          <button class="button secondary" id="cancel-delete">Cancel</button>
-          <button class="button primary" id="confirm-delete">Delete</button>
+          <button class="button hold-delete" id="confirm-delete">Hold to delete</button>
         </div>
         <p class="form-status" role="status"></p>
       </div>

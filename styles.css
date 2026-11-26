@@ -118,8 +118,8 @@ nav {
   color: #0e0e0e;
 }
 .x-icon {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   display: grid;
   place-items: center;
 }
@@ -401,22 +401,8 @@ textarea {
   background: #292929;
 }
 
-#paste-link {
-  height: 34px;
-  border: 0;
-  border-radius: 12px;
-  padding: 4px 16px;
-  gap: 6px;
-  background: #fefefe;
-  color: #0e0e0e;
-  font-weight: 500;
-  letter-spacing: -.21px;
-}
 #paste-link .x-icon { width: 16px; height: 16px; }
 #paste-link .x-icon img { filter: brightness(0); }
-@media (hover: hover) and (pointer: fine) {
-  #paste-link:hover { background: #eaeaea; }
-}
 
 .avatar-button {
   display: flex;
@@ -701,20 +687,7 @@ textarea {
   text-decoration: none;
 }
 .menu-button:hover:not(:disabled) { --row-fill: #212121; }
-.account-upload { justify-content: space-between; }
-.account-upload:disabled { opacity: 1; cursor: default; }
-.account-upload > span:first-child { opacity: .4; }
-.coming-soon-badge {
-  padding: 2px 6px;
-  border-radius: 20px;
-  background: #ff730024;
-  color: #ff7300;
-  font-size: 10px;
-  line-height: 12px;
-  letter-spacing: -.15px;
-}
-#logout { --row-fill: #ff383c24; color: #ff383c; }
-#logout:hover { --row-fill: #ff383c38; }
+#logout { color: #ff383c; }
 #logout > img { flex: none; }
 .add-board { width: 32px; padding: 0; font-size: 20px; }
 dialog {
@@ -865,18 +838,7 @@ dialog:hover > .close {
   letter-spacing: -.21px;
 }
 
-.import-actions .primary {
-  background: #fefefe;
-  color: #0e0e0e;
-  font-weight: 500;
-}
 
-.import-actions .primary[data-muted],
-.import-actions .primary:disabled {
-  opacity: 1;
-  background: #b8b8b8;
-  color: #555;
-}
 
 @media (max-width: 700px) {
   .import-actions .primary { height: 40px; }
@@ -1086,19 +1048,16 @@ dialog:hover > .close {
   cursor: inherit;
 }
 .board-options label:has(:checked) { color: #fefefe; }
-.board-options input:checked {
-  background: url("/assets/board-check.svg") center / 16px 16px no-repeat;
-}
 .board-options label:hover,
 .board-options label:focus-within,
 .board-create:hover,
 .board-create:focus-visible {
   color: #fefefe;
 }
-.board-options label:has(input:focus-visible) { --row-fill: #242424; }
+.board-options label:has(input:focus-visible) { --row-fill: #212121; }
 .board-create:focus-visible { --row-fill: #212121; }
 @media (hover: hover) and (pointer: fine) {
-  .board-options label:hover { --row-fill: #242424; }
+  .board-options label:hover { --row-fill: #212121; }
   .board-create:hover { --row-fill: #212121; }
 }
 .board-create {
@@ -1204,8 +1163,6 @@ dialog:hover > .close {
 }
 .delete-dialog .secondary { background: #1f1f1f; color: #b1b0ae; }
 .delete-dialog .secondary:hover { background: #292929; }
-.delete-dialog .primary { background: #ff383c24; color: #ff383c; font-weight: 500; }
-.delete-dialog .primary:hover { background: #ff383c38; }
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1219,12 +1176,6 @@ dialog:hover > .close {
   }
 }
 @media (hover: hover) and (pointer: fine) {
-  .primary:hover {
-    background: #141414;
-  }
-  .import-actions .primary:enabled:not([data-muted]):hover {
-    background: #EAEAEA;
-  }
   .secondary:hover {
     background: #eaebe6;
   }
@@ -1322,21 +1273,6 @@ dialog,
   padding: 20px;
   gap: 20px;
 }
-#board-form .primary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 34px;
-  min-height: 0;
-  border: 0;
-  border-radius: 12px;
-  background: #fefefe;
-  color: #111;
-  font: 500 14px/normal Geist, sans-serif;
-}
-#board-form .primary:hover:not(:disabled) { background: #eaeaea; }
-#board-form .primary:disabled { opacity: 1; background: #b8b8b8; color: #555; }
 
 .detail-dialog { font-family: Geist, sans-serif; }
 
@@ -1507,9 +1443,6 @@ dialog,
 .edit-board-actions { display: flex; gap: 12px; }
 .edit-board-actions .button { flex: 1; height: 34px; border: 0; border-radius: 12px; }
 .edit-board-actions .secondary { background: #1f1f1f; color: #fefefe; }
-.edit-board-actions .primary { background: #fefefe; color: #0e0e0e; font-weight: 500; }
-.edit-board-actions .primary:disabled { background: #b8b8b8; color: #555; opacity: 1; }
-.edit-board-actions .primary:hover:not(:disabled) { background: #eaeaea; }
 .board-danger { padding: 20px; border-top: 1px solid #282828; display: grid; gap: 8px; font-size: 15px; letter-spacing: -.15px; }
 #delete-board { width: 100%; height: 34px; border: 0; border-radius: 12px; background: #ff383c24; color: #ff383c; font-weight: 500; }
 .board-danger p:last-child { color: #6e6e6e; }
@@ -1673,24 +1606,6 @@ dialog,
    top layer after its final image transform is released. */
 .detail-dialog { transition: opacity 180ms ease; }
 
-/* Primary action surface from Figma 189:3657. Motion stays unchanged. */
-:is(.primary:not(#confirm-delete), .auth-submit) {
-  gap: 6px;
-  padding: 4px 16px;
-  border-radius: 12px;
-  font: 500 14px/normal Geist, sans-serif;
-  letter-spacing: -.21px;
-}
-:is(.primary:not(#confirm-delete), .auth-submit):not(:disabled):not([data-muted]) {
-  border: 1px solid rgb(195 195 195 / 60%);
-  background: #fefefe;
-  color: #0e0e0e;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 6%), inset 0 1px 6px 1px rgb(0 0 0 / 15%);
-}
-@media (hover: hover) and (pointer: fine) {
-  :is(.primary:not(#confirm-delete), .auth-submit):not(:disabled):not([data-muted]):hover { background: #eaeaea; }
-}
-
 /* Tactile feedback is limited to action buttons, never menu/select options. */
 @media (prefers-reduced-motion: no-preference) {
   :is(button.button, .auth-button, button.preview-control, button.close,
@@ -1720,3 +1635,135 @@ dialog,
 
 #toast { left: 50%; right: auto; translate: -50% 0; }
 .toast-card { left: 50%; right: auto; translate: -50% 0; }
+
+/* Shared popup layout: Figma 271/272. Keep fields and actions in normal flow. */
+:is(.import-dialog, .board-dialog, .delete-dialog) {
+  padding: 24px;
+  background: #111;
+  border: 0;
+  border-top: 2px solid #1a1a1a;
+  border-radius: 20px;
+}
+:is(.import-dialog, .board-dialog, .delete-dialog, .board-drawer)::backdrop {
+  background: rgb(0 0 0 / 50%);
+  backdrop-filter: blur(8px);
+}
+:is(.import-dialog, .board-dialog, .delete-dialog) .import-header {
+  padding: 0;
+  margin-bottom: 24px;
+  border: 0;
+}
+.import-header h2 { color: #fefefe; line-height: normal; }
+.import-header .close { position: absolute; top: 17px; right: 18px; margin: 0; width: 24px; height: 24px; }
+:is(#import-form, #board-form, #edit-board-form) { padding: 0; margin: 0; gap: 24px; }
+#import-form { row-gap: 16px; }
+#import-form .import-actions { margin-top: 8px; justify-items: end; }
+:is(.import-dialog, .board-dialog) .input-field > label { font-size: 14px; line-height: normal; letter-spacing: -.14px; }
+:is(.import-dialog, .board-dialog) .input-shell input { font-size: 14px; letter-spacing: -.21px; }
+#import-board-picker summary { font-size: 14px; letter-spacing: -.21px; }
+:is(.form-status, #import-status):empty { display: none; }
+#board-form > .primary { justify-self: end; }
+.board-illustration { display: block; width: 64px; height: auto; justify-self: center; }
+.edit-board-actions { justify-content: end; }
+.edit-board-actions .button { flex: none; padding-inline: 12px; }
+.board-danger { margin-top: 24px; padding: 24px 0 0; border-top: 1px solid #1a1a1a; gap: 12px; }
+.board-danger > p:first-child { font-size: 14px; }
+.board-danger > p:last-child { font-size: 15px; line-height: 1.5; }
+.delete-body { padding: 0; gap: 24px; }
+#confirm-description { line-height: 1.5; }
+#confirm-delete { width: 100%; }
+:is(#confirm-delete, #delete-board) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: rgb(255 56 60 / 14%);
+  color: #ff383c;
+  font-weight: 450;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+:is(#confirm-delete, #delete-board)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgb(255 56 60 / 12%);
+  transform: scaleX(var(--hold-progress, 0)); transform-origin: left;
+  pointer-events: none;
+}
+:is(#confirm-delete, #delete-board)[data-holding] { color: #fefefe; background: rgb(255 56 60 / 12%); }
+
+/* Menus share compact rows and highlight the selected board without a checkmark. */
+.board-picker-panel, .account-menu { background: #141414; border-color: #1a1a1a; border-radius: 20px; }
+.board-picker-footer, .account-menu .account-footer { border-top: 1px solid #1a1a1a; }
+.board-options label:has(:checked) { --row-fill: #212121; }
+.board-options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+:is(.menu-button, .board-options label, .board-create)::before { inset: 0; }
+#account-menu #logout { flex-direction: row; color: #ff383c; }
+#account-menu #logout:hover { --row-fill: rgb(255 56 60 / 14%); }
+.board-drawer { padding: 20px; border: 0; border-top: 2px solid #1a1a1a; border-radius: 40px; background: #111; }
+.board-drawer .board-picker-panel { padding: 0; background: transparent; }
+.board-drawer .board-options { display: grid; gap: 4px; padding: 0; }
+.board-drawer .board-options[hidden] { display: none; }
+.board-drawer .board-picker-footer { padding: 4px 0 0; border: 0; }
+.board-drawer .board-create { justify-content: start; gap: 6px; background: #1f1f1f; }
+.account-drawer .account-options, .account-drawer .account-footer { padding: 0; border: 0; }
+.account-drawer .account-footer { margin-top: 4px; }
+.account-drawer #logout { justify-content: start; color: #ff383c; background: rgb(255 56 60 / 14%); }
+
+/* Primary surface, Figma 189:3641. Icon sides use 10px instead of 12px. */
+:is(.primary, .auth-submit) {
+  height: 34px;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font: 450 14px/normal Geist, sans-serif;
+  letter-spacing: -.21px;
+}
+:is(.primary, .auth-submit):not(:disabled):not([data-muted]) {
+  border: 1px solid rgb(0 0 0 / 10%);
+  background: #fff;
+  color: #0e0e0e;
+  box-shadow: 0 0 0 1px #fff, 0 0 0 3px rgb(0 0 0 / 15%),
+    inset 0 4px 8px rgb(0 0 0 / 5%), inset 0 -4px 8px 1px rgb(0 0 0 / 14%);
+}
+:is(.primary, .auth-submit):has(> :is(img, .x-icon):first-child:not([hidden])) { padding-left: 10px; }
+:is(.primary, .auth-submit):has(> img:last-child:not([hidden])) { padding-right: 10px; }
+:is(.primary, .auth-submit):is(:disabled, [data-muted]) {
+  opacity: 1; border: 1px solid transparent; background: #b8b8b8; color: rgb(14 14 14 / 50%); box-shadow: none; cursor: not-allowed;
+}
+:is(.primary, .auth-submit):focus-visible { outline: 2px solid #fefefe; outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.primary, .auth-submit):not(:disabled):not([data-muted]):hover { background: #f2f2f2; }
+}
+:is(.primary, .auth-submit):not(:disabled):not([data-muted]):active {
+  background: #e5e5e5;
+  box-shadow: 0 0 0 1px #fff, inset 0 2px 5px rgb(0 0 0 / 18%);
+}
+
+/* Confirmation and error toasts share the same geometry and visible dismissal. */
+.toast-card {
+  width: 300px; min-height: 44px; max-width: 100%; padding: 7px 8px; gap: 10px;
+  border: 1px solid #1c1c1c; border-radius: 12px; background: #111;
+  box-shadow: 0 2px 12px -1px rgb(0 0 0 / 30%);
+  font: 400 14px/normal Geist, sans-serif;
+}
+.toast-icon { width: 28px; height: 28px; border-radius: 4px; background: #1a1a1a; }
+.toast-close { position: static; flex: none; width: 16px; height: 16px; opacity: 1; border: 0; border-radius: 0; background: transparent; }
+.toast-close img { display: block; width: 16px; height: 16px; }
+@media (max-width: 700px) {
+  :is(.import-dialog, .board-dialog, .delete-dialog) { padding: 20px; border-radius: 40px; }
+  :is(#edit-board-dialog, .delete-dialog) { padding: 24px; }
+  #edit-board-dialog .import-header { padding: 0; }
+  #import-board-picker summary { font-size: 15px; letter-spacing: -.225px; }
+  :is(#board-form, #import-form) .primary { justify-self: stretch; width: 100%; height: 38px; }
+  #import-form .import-actions { justify-items: stretch; }
+  .edit-board-actions .button { flex: 1; height: 38px; }
+  :is(#confirm-delete, #delete-board) { height: 38px; }
+}
+#board-form { display: grid; }
+.board-illustration { height: 68.522px; object-fit: contain; }
+#board-form .primary { font-weight: 450; }
+#import-form .import-actions .primary { width: auto; justify-self: end; }
+@media (max-width: 700px) {
+  #import-form .import-actions .primary { width: 100%; justify-self: stretch; }
+}
+.board-options label { flex-direction: row; justify-content: flex-start; }

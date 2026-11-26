@@ -1,4 +1,5 @@
 import { sound } from './sounds.mjs';
+import { bindHold } from './hold-to-delete.mjs';
 
 const $ = (selector) => document.querySelector(selector);
 const escapeHTML = (value) =>
@@ -155,7 +156,7 @@ function toast(message, type = "success") {
   card.setAttribute("role", type === "error" ? "alert" : "status");
   const iconSource = type === "error" ? "/assets/toast-error.svg" : "/assets/toast-success.svg";
   const icon = `<span class="toast-icon"><img src="${iconSource}" width="16" height="16" alt="" /></span>`;
-  card.innerHTML = `${icon}<div class="toast-copy">${escapeHTML(message)}</div><button class="toast-close" type="button" aria-label="Dismiss notification">×</button>`;
+  card.innerHTML = `${icon}<div class="toast-copy">${escapeHTML(message)}</div><button class="toast-close" type="button" aria-label="Dismiss notification"><img src="/assets/toast-close.svg" width="16" height="16" alt="" /></button>`;
   const entry = { remaining: 5000, timer: null, started: 0, dismiss };
   function dismiss() {
     if (!notifications.has(card)) return;
@@ -742,6 +743,11 @@ importPicker.addEventListener("change", ({ target }) => {
 });
 importPicker.querySelector("summary").onclick = (event) => {
   if (importDialog.dataset.busy === "true") { event.preventDefault(); return; }
+  if (!state.boards.length) {
+    event.preventDefault();
+    createImportBoard();
+    return;
+  }
   if (!matchMedia("(max-width: 700px)").matches) {
     event.preventDefault();
     setImportPickerOpen(!importPicker.hasAttribute("data-expanded"));
@@ -776,7 +782,7 @@ importPicker.querySelector("summary").onclick = (event) => {
   }, {once:true});
   openDialog(drawer);
 };
-importPicker.querySelector(".board-create").onclick = () => {
+function createImportBoard() {
   closeImportPicker();
   openBoard(async ({id}) => {
     importBoard = id;
@@ -784,7 +790,8 @@ importPicker.querySelector(".board-create").onclick = () => {
     setImportState();
     importDialog.focus({preventScroll:true});
   });
-};
+}
+importPicker.querySelector(".board-create").onclick = createImportBoard;
 function openImportDialog() {
   importForm.reset();
   importBoard = selectedBoard;
@@ -918,47 +925,45 @@ editForm.onsubmit = async (event) => {
   finally {
     delete editDialog.dataset.busy;
     button.querySelector("img").hidden = true;
-    button.querySelector("span").textContent = "Save";
+    button.querySelector("span").textContent = "Save changes";
     editName.readOnly = false;
     updateEditBoard();
   }
 };
-$("#delete-board").onclick = () => {
+bindHold($("#delete-board"), async () => {
   if (!editingBoard || editDialog.dataset.busy === "true") return;
+  const button = $("#delete-board");
   const boardId = editingBoard.id;
-  confirmDelete("This board and its saved designs will be permanently deleted. This can’t be undone.", async () => {
-    await api(`boards/${boardId}`, "DELETE", {});
+  editDialog.dataset.busy = "true";
+  button.disabled = true;
+  try {
+    await sound.run("deleted", () => api(`boards/${boardId}`, "DELETE", {}));
     selectedBoard = null;
     editDialog.close();
-  }, "Delete board?", "Keep board");
-};
-function confirmDelete(description, action, title = "Delete image?", cancel = "Cancel") {
-  $("#confirm-title").textContent = title;
-  $("#cancel-delete").textContent = cancel;
+    await refresh();
+    toast("Board deleted.");
+  } catch (error) { editForm.querySelector(".form-status").textContent = error.message; }
+  finally { button.disabled = false; delete editDialog.dataset.busy; updateEditBoard(); }
+});
+function confirmDelete(description, action) {
   pendingDelete = action;
   $("#confirm-description").textContent = description;
   $("#confirm-dialog .form-status").textContent = "";
   openDialog($("#confirm-dialog"));
 }
-$("#cancel-delete").onclick = () => closeDialog($("#confirm-dialog"));
-$("#confirm-delete").onclick = async () => {
+bindHold($("#confirm-delete"), async () => {
   const button = $("#confirm-delete");
-  if (button.disabled) return;
   const confirmation = $("#confirm-dialog");
   button.disabled = true;
   confirmation.dataset.busy = "true";
   try {
     await sound.run("deleted", pendingDelete);
-    $("#confirm-dialog").close();
+    confirmation.close();
     await refresh();
     toast("Deleted.");
-  } catch (e) {
-    $("#confirm-dialog .form-status").textContent = e.message;
-  } finally {
-    button.disabled = false;
-    delete confirmation.dataset.busy;
-  }
-};
+  } catch (error) { $("#confirm-dialog .form-status").textContent = error.message; }
+  finally { button.disabled = false; delete confirmation.dataset.busy; }
+});
 $("#design-grid").onclick = (event) => {
   const card = event.target.closest("[data-design]");
   if (!card) return;
@@ -1003,19 +1008,18 @@ function openDetail(ids, index, focusTarget = "close-preview", sourceBounds = nu
       </div>
       <aside class="detail-info" aria-label="Design information">
         <div class="detail-metadata">
+          <div class="detail-boards" aria-label="Saved to boards"></div>
           <h2 id="detail-title" title="${escapeHTML(design.title)}">${escapeHTML(design.title)}</h2>
           ${creator ? `<div class="detail-author">${design.creator_avatar_url
             ? `<img src="${escapeHTML(mediaURL(design.creator_avatar_url))}" width="28" height="28" alt="" />`
             : `<span class="creator-initial" aria-hidden="true">${escapeHTML(creator[0].toUpperCase())}</span>`}
             <span>${escapeHTML(creator)}</span></div>` : ""}
           ${design.notes ? `<p class="detail-notes">${escapeHTML(design.notes)}</p>` : ""}
-          <div class="detail-boards" aria-label="Saved to boards"></div>
         </div>
         <div class="detail-actions">
           <details class="board-picker">
             <summary class="preview-control"><span></span>${icon("chevron")}</summary>
             <div class="board-picker-panel">
-              <h3>Select board</h3>
               <div class="board-options" role="group" aria-label="Select board"></div>
               <div class="board-picker-footer"><button type="button" class="board-create"><img src="/assets/board-add.svg" width="16" height="16" alt="" />Create new board</button></div>
             </div>
@@ -1054,12 +1058,12 @@ function openDetail(ids, index, focusTarget = "close-preview", sourceBounds = nu
   const options = picker.querySelector(".board-options");
   const summary = picker.querySelector("summary");
   const panel = picker.querySelector(".board-picker-panel");
-  const pickerHeading = panel.querySelector("h3");
   let activeDrawer;
   const setPickerOpen = createPickerMotion(picker, panel);
 
   summary.addEventListener("click", (event) => {
     event.preventDefault();
+    if (!state.boards.length) { createDetailBoard(); return; }
     if (!matchMedia("(max-width: 999px)").matches) {
       setPickerOpen(!picker.hasAttribute("data-expanded"));
       return;
@@ -1071,20 +1075,12 @@ function openDetail(ids, index, focusTarget = "close-preview", sourceBounds = nu
     const drawer = document.createElement("dialog");
     activeDrawer = drawer;
     drawer.className = "board-drawer";
-    drawer.setAttribute("aria-labelledby", "board-drawer-title");
-    pickerHeading.id = "board-drawer-title";
-    pickerHeading.textContent = "Select board";
-    const close = document.createElement("button");
-    close.type = "button";
-    close.className = "board-drawer-close";
-    close.setAttribute("aria-label", "Close board picker");
-    close.innerHTML = '<img src="/assets/import-close.svg" alt="" />';
-    close.onclick = () => closeDialog(drawer);
+    drawer.setAttribute("aria-label", "Select board");
     drawer.addEventListener("cancel", (event) => {
       event.preventDefault();
       closeDialog(drawer);
     });
-    drawer.append(panel, close);
+    drawer.append(panel);
     dialog.append(drawer);
     drawer.onclick = (event) => {
       if (event.target === drawer) {
@@ -1098,8 +1094,6 @@ function openDetail(ids, index, focusTarget = "close-preview", sourceBounds = nu
     drawer.addEventListener("close", () => {
       if (activeDrawer === drawer) activeDrawer = null;
       if (document.activeElement === summary) dialog.focus({ preventScroll: true });
-      pickerHeading.removeAttribute("id");
-      pickerHeading.textContent = "Select board";
       picker.append(panel);
       drawer.remove();
     }, { once: true });
@@ -1163,10 +1157,15 @@ function openDetail(ids, index, focusTarget = "close-preview", sourceBounds = nu
     else boards.delete(target.value);
     void saveBoards([...boards], target.value);
   };
-  panel.querySelector(".board-create").onclick = () => openBoard(({ id: boardId }) => {
-    renderBoards();
-    void saveBoards([...design.boards, boardId], boardId);
-  });
+  function createDetailBoard() {
+    setPickerOpen(false, true);
+    if (activeDrawer?.open) activeDrawer.close();
+    openBoard(({ id: boardId }) => {
+      renderBoards();
+      void saveBoards([...design.boards, boardId], boardId);
+    });
+  }
+  panel.querySelector(".board-create").onclick = createDetailBoard;
 
   function navigate(step, button) {
     if (!saving && ids[index + step]) {
