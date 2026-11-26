@@ -1796,6 +1796,15 @@ html[data-keyboard] :is(input, textarea, select, summary):focus-visible {
   right: 0;
   z-index: 1;
   background: #111;
-  box-shadow: -6px 0 8px #111;
+}
+#new-board::before {
+  content: "";
+  position: absolute;
+  inset-block: -12px;
+  left: -6px;
+  right: calc(0px - var(--workspace-gutter));
+  z-index: -1;
+  background: #111;
+  pointer-events: none;
 }
 .filters { scroll-padding-inline: var(--workspace-gutter) calc(var(--workspace-gutter) + 46px); }
