@@ -1767,3 +1767,39 @@ dialog,
   #import-form .import-actions .primary { width: 100%; justify-self: stretch; }
 }
 .board-options label { flex-direction: row; justify-content: flex-start; }
+
+/* Pointer and programmatic focus keep typing available without keyboard rings. */
+html:not([data-keyboard]) :is(button, a, input, textarea, select, summary):focus {
+  outline: none;
+}
+html:not([data-keyboard]) .input-shell input:focus:not([aria-invalid="true"]) {
+  border-color: transparent;
+}
+html[data-keyboard] :is(input, textarea, select, summary):focus-visible {
+  outline: 2px solid #777;
+  outline-offset: 4px;
+}
+/* Keep the actual editable text at iOS's non-zooming size; placeholders stay 14px. */
+@media (pointer: coarse), (max-width: 700px) {
+  :is(.import-dialog, .board-dialog, .auth-screen) .input-shell input,
+  input, textarea, select { font-size: 16px; }
+  input::placeholder, textarea::placeholder { font-size: 14px; }
+}
+
+/* Mobile actions share a 38px target, including compact icon controls. */
+@media (max-width: 700px) {
+  button, .button, .auth-button, .source-post { min-height: 38px; }
+  :is(.button, .auth-button, .source-post, .board-create, .menu-button),
+  :is(#board-form, #import-form) .primary,
+  .delete-dialog .button, .edit-board-actions .button,
+  .detail-layout button.preview-control,
+  .board-drawer :is(.board-create, .menu-button) { height: 38px; }
+  .workspace { --workspace-nav-height: 62px; }
+  .workspace-nav nav { height: 38px; }
+  .workspace-nav :is(.avatar-button, .avatar-button img) { width: 38px; height: 38px; }
+  .detail-layout button.preview-icon { width: 38px; flex-basis: 38px; }
+  #new-board { width: 38px; }
+  .import-header .close { width: 38px; height: 38px; top: 10px; right: 11px; }
+  /* Enlarge dismissal targets while preserving the toast's visual layout. */
+  .toast-close { display: grid; place-items: center; width: 38px; height: 38px; margin: -5px -11px; }
+}

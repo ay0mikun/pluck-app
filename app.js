@@ -94,7 +94,12 @@ window.addEventListener("resize", stopWheelScroll);
 reducedMotion.addEventListener("change", stopWheelScroll);
 document.addEventListener(
   "keydown",
-  () => (document.documentElement.dataset.keyboard = ""),
+  (event) => {
+    const editing = event.target.matches?.('textarea, input:not([type="checkbox"]):not([type="radio"]), [contenteditable="true"]');
+    if (["Tab", "F6"].includes(event.key) || (!editing && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"].includes(event.key))) {
+      document.documentElement.dataset.keyboard = "";
+    }
+  },
   true,
 );
 document.addEventListener(
@@ -326,10 +331,12 @@ function openDialog(dialog) {
   dialog.classList.remove("closing");
   const opener = uiTrigger?.isConnected ? uiTrigger : document.activeElement;
   const triggerBounds = opener?.getBoundingClientRect();
-  const touch = useTouchFocus();
+  const firstInput = dialog.querySelector('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not(:disabled):not([readonly]), textarea:not(:disabled):not([readonly])');
+  const touch = useTouchFocus() && !firstInput;
   if (touch) dialog.setAttribute("autofocus", "");
   try {
     dialog.showModal();
+    firstInput?.focus({ preventScroll: true });
     if (triggerBounds && triggerBounds.width) {
       const bounds = dialog.getBoundingClientRect();
       dialog.style.transformOrigin = `${triggerBounds.left + triggerBounds.width / 2 - bounds.left}px ${triggerBounds.top + triggerBounds.height / 2 - bounds.top}px`;
@@ -788,7 +795,7 @@ function createImportBoard() {
     importBoard = id;
     renderImportBoards();
     setImportState();
-    importDialog.focus({preventScroll:true});
+    importUrl.focus({preventScroll:true});
   });
 }
 importPicker.querySelector(".board-create").onclick = createImportBoard;
