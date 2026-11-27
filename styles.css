@@ -1391,7 +1391,6 @@ dialog,
 .source-post { color: #fefefe; gap: 6px; padding: 4px 16px; text-decoration: none; }
 .source-post img { flex: none; }
 .account-menu .account-footer { border-top: 0; }
-#account-menu #logout { flex-direction: row-reverse; justify-content: flex-end; }
 .account-drawer .account-footer { border-top: 0; }
 
 @media (max-width: 700px) {
@@ -1618,7 +1617,7 @@ dialog,
 /* Menus share compact rows and surfaces across board and account controls. */
 .board-picker-panel, .account-menu { background: #141414; border-color: #1a1a1a; border-radius: 20px; }
 .board-picker-footer, .account-menu .account-footer { border-top: 1px solid #1a1a1a; }
-#account-menu #logout { flex-direction: row; color: #ff383c; }
+#account-menu #logout { flex-direction: row; justify-content: flex-start; color: #ff383c; }
 #account-menu #logout:hover { --row-fill: rgb(255 56 60 / 14%); }
 .board-drawer { padding: 20px; border: 0; border-top: 2px solid #1a1a1a; border-radius: 40px; background: #111; }
 .board-drawer .board-picker-panel { padding: 0; background: transparent; }
@@ -1761,7 +1760,7 @@ html[data-keyboard] :is(input, textarea, select, summary):focus-visible {
   content: "";
   position: absolute;
   inset-block: -12px;
-  left: -6px;
+  left: 0;
   right: calc(0px - var(--workspace-gutter));
   z-index: -1;
   background: #111;
