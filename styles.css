@@ -8,7 +8,6 @@
   --paper: #fefffa;
   --surface: #f4f5f0;
   --line: #eaebe6;
-  --muted: rgba(0, 0, 0, 0.6);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --modal-fill: #161616;
   --modal-border: #282828;
@@ -755,11 +754,13 @@ dialog:hover > .close {
 }
 
 .import-header .close {
-  position: static;
+  position: absolute;
+  top: 17px;
+  right: 18px;
   display: grid;
   place-items: center;
   opacity: 1;
-  margin: -2px 0;
+  margin: 0;
   padding: 0;
 }
 
@@ -882,7 +883,8 @@ dialog:hover > .close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 34px;
+  border-radius: 9999px;
+  corner-shape: round;
   padding: 6px 10px;
   background: #1f1f1f;
   color: #b1b0ae;
@@ -986,8 +988,10 @@ dialog:hover > .close {
 .board-options input {
   appearance: none;
   flex: none;
-  width: 16px;
-  height: 16px;
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -1096,9 +1100,9 @@ dialog:hover > .close {
   gap: 10px;
   margin-top: 24px;
 }
-.delete-body { padding: 20px; display: grid; gap: 20px; }
+.delete-body { padding: 0; display: grid; gap: 24px; }
 #confirm-description {
-  font: 400 16px/normal Geist, sans-serif;
+  font: 400 16px/1.5 Geist, sans-serif;
   letter-spacing: -.16px;
 }
 .delete-dialog .confirm-actions { margin: 0; gap: 12px; }
@@ -1368,10 +1372,12 @@ dialog,
 #import-board-picker summary span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #import-board-error, #edit-board-error { color: #ff7300; margin-top: 6px; font-size: 14px; }
 #edit-board-form { padding: 20px; display: grid; gap: 20px; }
-.edit-board-actions { display: flex; gap: 12px; }
-.edit-board-actions .button { flex: 1; height: 34px; border: 0; border-radius: 12px; }
+.edit-board-actions { display: flex; justify-content: end; gap: 12px; }
+.edit-board-actions .button { flex: none; height: 34px; padding-inline: 12px; border: 0; border-radius: 12px; }
 .edit-board-actions .secondary { background: #1f1f1f; color: #fefefe; }
-.board-danger { padding: 20px; border-top: 1px solid #282828; display: grid; gap: 8px; font-size: 15px; letter-spacing: -.15px; }
+.board-danger { margin-top: 24px; padding: 24px 0 0; border-top: 1px solid #1a1a1a; display: grid; gap: 12px; font-size: 15px; letter-spacing: -.15px; }
+.board-danger > p:first-child { font-size: 14px; }
+.board-danger > p:last-child { font-size: 15px; line-height: 1.5; }
 #delete-board { width: 100%; height: 34px; border: 0; border-radius: 12px; background: #ff383c24; color: #ff383c; font-weight: 500; }
 .board-danger p:last-child { color: #6e6e6e; }
 .source-post { color: #fefefe; gap: 6px; padding: 4px 16px; text-decoration: none; }
@@ -1379,7 +1385,6 @@ dialog,
 .account-menu .account-footer { border-top: 0; }
 #account-menu #logout { flex-direction: row-reverse; justify-content: flex-end; }
 .account-drawer .account-footer { border-top: 0; }
-.account-menu { border-radius: 18px; }
 
 @media (max-width: 700px) {
   .gallery-content { padding-block: 8px 18.5px; }
@@ -1553,9 +1558,6 @@ dialog,
   }
 }
 
-/* Pill surfaces use circular end caps rather than the global superellipse. */
-.detail-boards span { border-radius: 9999px; corner-shape: round; }
-
 #toast { left: 50%; right: auto; translate: -50% 0; }
 
 /* Shared popup layout: Figma 271/272. Keep fields and actions in normal flow. */
@@ -1576,7 +1578,6 @@ dialog,
   border: 0;
 }
 .import-header h2 { color: #fefefe; line-height: normal; }
-.import-header .close { position: absolute; top: 17px; right: 18px; margin: 0; width: 24px; height: 24px; }
 :is(#import-form, #board-form, #edit-board-form) { padding: 0; margin: 0; gap: 24px; }
 #import-form { row-gap: 16px; }
 #import-form .import-actions { margin-top: 8px; justify-items: end; }
@@ -1586,13 +1587,6 @@ dialog,
 :is(.form-status, #import-status):empty { display: none; }
 #board-form > .primary { justify-self: end; }
 
-.edit-board-actions { justify-content: end; }
-.edit-board-actions .button { flex: none; padding-inline: 12px; }
-.board-danger { margin-top: 24px; padding: 24px 0 0; border-top: 1px solid #1a1a1a; gap: 12px; }
-.board-danger > p:first-child { font-size: 14px; }
-.board-danger > p:last-child { font-size: 15px; line-height: 1.5; }
-.delete-body { padding: 0; gap: 24px; }
-#confirm-description { line-height: 1.5; }
 #confirm-delete { width: 100%; }
 :is(#confirm-delete, #delete-board) {
   position: relative;
@@ -1617,7 +1611,6 @@ dialog,
 .board-picker-panel, .account-menu { background: #141414; border-color: #1a1a1a; border-radius: 20px; }
 .board-picker-footer, .account-menu .account-footer { border-top: 1px solid #1a1a1a; }
 .board-options label:has(:checked) { --row-fill: #212121; }
-.board-options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 #account-menu #logout { flex-direction: row; color: #ff383c; }
 #account-menu #logout:hover { --row-fill: rgb(255 56 60 / 14%); }
 .board-drawer { padding: 20px; border: 0; border-top: 2px solid #1a1a1a; border-radius: 40px; background: #111; }
