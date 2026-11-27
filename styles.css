@@ -999,7 +999,7 @@ dialog:hover > .close {
   background: transparent;
   cursor: inherit;
 }
-.board-options label:has(:checked) { color: #fefefe; --row-fill: #212121; }
+.board-options label:has(:checked) { color: #fefefe; }
 .board-options label:has(:checked)::after {
   content: "";
   flex: none;
