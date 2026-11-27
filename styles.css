@@ -567,55 +567,18 @@ textarea {
   background: #e3e5de;
   animation: skeleton-pulse 1.4s ease-in-out infinite alternate;
 }
-.design-card.loaded:has(.creator-badge)::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: min(76px, 100%);
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.36), transparent);
-  pointer-events: none;
-}
-
-.creator-badge {
+.creator-portrait {
   position: absolute;
   bottom: 12px;
   left: 12px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  max-width: calc(100% - 24px);
-  padding: 4px 10px 4px 4px;
-  height: 36px;
-  background: rgba(235, 235, 230, 0.82);
-  box-shadow:
-    0 8px 15px rgba(0, 0, 0, 0.04),
-    inset 0 1px 2px rgba(255, 255, 255, 0.45),
-    inset 0 -1px 2px rgba(26, 26, 26, 0.09);
-  border-radius: 1000px;
-  corner-shape: round;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -.18px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
   z-index: 1;
 }
-
-@supports (backdrop-filter: blur(1px)) {
-  .creator-badge {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(225, 225, 225, 0.53));
-    backdrop-filter: blur(8px) saturate(1.4);
-  }
-}
-
-.creator-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.creator-badge img,
+.creator-avatar,
 .creator-initial {
+  display: block;
   width: 28px;
   height: 28px;
   flex-shrink: 0;
@@ -907,7 +870,7 @@ dialog:hover > .close {
 .detail-author > span:last-child { font-size: 15px; }
 .detail-author img { border-radius: 50%; object-fit: cover; }
 .navigation > a,
-.creator-badge img,
+.creator-avatar,
 .creator-initial,
 .detail-author img,
 .board-options input {
@@ -1542,7 +1505,7 @@ dialog,
 .toast-card {
   position: absolute; top: 0; left: 50%; translate: -50% 0;
   width: 300px; min-height: 44px; max-width: 100%;
-  display: flex; align-items: center; gap: 10px; padding: 7px 8px;
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
   background: #111; border: 1px solid #1c1c1c; border-radius: 12px;
   box-shadow: 0 2px 12px -1px rgb(0 0 0 / 30%);
   font: 400 14px/normal Geist, sans-serif; letter-spacing: -.21px;
@@ -1551,7 +1514,7 @@ dialog,
   transform: translateY(calc(var(--toast-index) * 8px)) scale(calc(1 - var(--toast-index) * .04));
   transition: transform 180ms ease, opacity 160ms ease;
 }
-.toast-icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 4px; background: #1a1a1a; }
+.toast-icon { display: grid; place-items: center; flex: none; width: 16px; height: 16px; }
 .toast-icon img { width: 16px; height: 16px; }
 .toast-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; text-box-trim: trim-both; text-box-edge: cap alphabetic; }
 .toast-close { display: grid; place-items: center; flex: none; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; }
@@ -1748,7 +1711,7 @@ html[data-keyboard] :is(input, textarea, select, summary):focus-visible {
   #new-board { width: 38px; }
   .import-header .close { width: 38px; height: 38px; top: 10px; right: 11px; }
   /* Enlarge dismissal targets while preserving the toast's visual layout. */
-  .toast-close { display: grid; place-items: center; width: 38px; height: 38px; margin: -5px -11px; }
+  .toast-close { display: grid; place-items: center; width: 38px; height: 38px; margin: -6px -11px; }
 }
 
 /* Layered Figma illustrations: reserve the exact canvas while children move. */

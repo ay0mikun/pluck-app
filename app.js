@@ -559,6 +559,15 @@ mobileAccount.addEventListener("change", () => {
 });
 const filters = $("#filters");
 
+function creatorPortrait(design) {
+  const name = (design.creator || "").replace(/^@/, "").trim();
+  if (!name) return "";
+  const portrait = design.creator_avatar_url
+    ? `<img class="creator-avatar" data-src="${escapeHTML(design.creator_avatar_url)}" alt="" width="28" height="28" loading="lazy" decoding="async" fetchpriority="low" />`
+    : `<span class="creator-initial" aria-hidden="true">${escapeHTML(name[0].toUpperCase())}</span>`;
+  return `<span class="creator-portrait" role="img" aria-label="${escapeHTML(name)}">${portrait}</span>`;
+}
+
 function render() {
   const boardCounts = new Map();
   for (const design of state.designs) {
@@ -599,7 +608,7 @@ function render() {
     .map((d, index) => {
       const ratio = d.width / d.height;
       const displayRatio = Math.max(ratio, 0.4);
-      return `<button class="design-card loading" aria-busy="true" data-design="${d.id}" data-ratio="${displayRatio}" aria-label="Open ${escapeHTML(d.title)}"><span class="image-slot" style="--image-ratio:${displayRatio}"><img data-src="${escapeHTML(d.thumbnail_url)}" width="${d.width}" height="${d.height}" alt="${escapeHTML(d.title)}" loading="${index === 0 ? "eager" : "lazy"}" fetchpriority="${index === 0 ? "high" : "auto"}" decoding="async" /></span>${d.creator ? `<span class="creator-badge">${d.creator_avatar_url ? `<img class="creator-avatar" data-src="${escapeHTML(d.creator_avatar_url)}" alt="" width="28" height="28" loading="lazy" />` : `<span class="creator-initial" aria-hidden="true">${escapeHTML(d.creator.replace(/^@/, "")[0]?.toUpperCase() || "")}</span>`}<span class="creator-name">${escapeHTML(d.creator.replace(/^@/, ""))}</span></span>` : ""}${ratio < 0.4 ? '<span class="extreme-label">View full image ↗</span>' : ""}</button>`;
+      return `<button class="design-card loading" aria-busy="true" data-design="${d.id}" data-ratio="${displayRatio}" aria-label="Open ${escapeHTML(d.title)}"><span class="image-slot" style="--image-ratio:${displayRatio}"><img data-src="${escapeHTML(d.thumbnail_url)}" width="${d.width}" height="${d.height}" alt="${escapeHTML(d.title)}" loading="${index === 0 ? "eager" : "lazy"}" fetchpriority="${index === 0 ? "high" : "auto"}" decoding="async" /></span>${creatorPortrait(d)}${ratio < 0.4 ? '<span class="extreme-label">View full image ↗</span>' : ""}</button>`;
     })
     .join("");
   $("#design-grid")
@@ -638,10 +647,8 @@ function render() {
           const fallback = document.createElement("span");
           fallback.className = "creator-initial";
           fallback.setAttribute("aria-hidden", "true");
-          fallback.textContent = img.parentElement.textContent
-            .trim()
-            .charAt(0)
-            .toUpperCase();
+          fallback.textContent = (img.parentElement.getAttribute("aria-label") || "?")
+            .charAt(0).toUpperCase();
           img.replaceWith(fallback);
         },
         { once: true },
