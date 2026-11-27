@@ -987,15 +987,14 @@ dialog:hover > .close {
   letter-spacing: -0.21px;
   box-shadow: 0 12px 16px -4px #00000014, 0 4px 6px -2px #00000008;
 }
+/* Divider clearance stays outside the scroller, including when a row is clipped. */
 .board-options {
-  max-height: 174px;
+  max-height: 168px;
+  margin-bottom: 6px;
+  padding: 6px 6px 0;
   overflow-y: auto;
 }
-.board-options,
-.board-picker-footer {
-  padding: 6px;
-}
-.board-picker-footer { border-top: 1px solid #282828; }
+.board-picker-footer { padding: 6px; border-top: 1px solid #282828; }
 .board-options[hidden] + .board-picker-footer { border-top: 0; }
 .board-options label,
 .board-create {
@@ -1009,8 +1008,8 @@ dialog:hover > .close {
   transition: color 150ms ease, background-color 150ms ease;
 }
 .board-options label {
-  flex-direction: row-reverse;
-  justify-content: space-between;
+  flex-direction: row;
+  justify-content: flex-start;
   color: #b1b0ae;
   font: 400 14px/normal Geist, sans-serif;
 }
@@ -1020,7 +1019,7 @@ dialog:hover > .close {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* Keep native checkbox semantics; show only the selected Figma checkmark. */
+/* Native checkbox semantics; the selected label supplies the visual highlight. */
 .board-options input {
   appearance: none;
   flex: none;
@@ -1477,7 +1476,7 @@ dialog,
   .detail-stage { touch-action: pan-y pinch-zoom; }
 }
 
-/* Continuous row hit areas; only the visual hover fill has spacing. */
+/* Continuous row hit areas share one highlight surface. */
 .menu-button,
 .board-options label,
 .board-create { position: relative; isolation: isolate; }
@@ -1485,7 +1484,7 @@ dialog,
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 2px 0;
+  inset: 0;
   border-radius: inherit;
   background: var(--row-fill, transparent);
   pointer-events: none;
@@ -1656,12 +1655,11 @@ dialog,
 .board-picker-footer, .account-menu .account-footer { border-top: 1px solid #1a1a1a; }
 .board-options label:has(:checked) { --row-fill: #212121; }
 .board-options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-:is(.menu-button, .board-options label, .board-create)::before { inset: 0; }
 #account-menu #logout { flex-direction: row; color: #ff383c; }
 #account-menu #logout:hover { --row-fill: rgb(255 56 60 / 14%); }
 .board-drawer { padding: 20px; border: 0; border-top: 2px solid #1a1a1a; border-radius: 40px; background: #111; }
 .board-drawer .board-picker-panel { padding: 0; background: transparent; }
-.board-drawer .board-options { display: grid; gap: 4px; padding: 0; }
+.board-drawer .board-options { display: grid; gap: 4px; padding: 0; margin-bottom: 0; }
 .board-drawer .board-options[hidden] { display: none; }
 .board-drawer .board-picker-footer { padding: 4px 0 0; border: 0; }
 .board-drawer .board-create { justify-content: start; gap: 6px; background: #1f1f1f; }
@@ -1716,7 +1714,6 @@ dialog,
 @media (max-width: 700px) {
   #import-form .import-actions .primary { width: 100%; justify-self: stretch; }
 }
-.board-options label { flex-direction: row; justify-content: flex-start; }
 
 /* Pointer and programmatic focus keep typing available without keyboard rings. */
 html:not([data-keyboard]) :is(button, a, input, textarea, select, summary):focus {
