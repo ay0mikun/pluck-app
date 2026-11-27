@@ -162,9 +162,8 @@ function toast(message, type = "success") {
   const card = document.createElement("div");
   card.className = "toast-card";
   card.setAttribute("role", type === "error" ? "alert" : "status");
-  const iconSource = type === "error" ? "/assets/toast-error.svg" : "/assets/toast-success.svg";
-  const icon = `<span class="toast-icon"><img src="${iconSource}" width="16" height="16" alt="" /></span>`;
-  card.innerHTML = `${icon}<div class="toast-copy">${escapeHTML(message)}</div><button class="toast-close" type="button" aria-label="Dismiss notification"><img src="/assets/toast-close.svg" width="16" height="16" alt="" /></button>`;
+  const icon = `<span class="toast-icon">${$(type === "error" ? "#toast-error-icon" : "#toast-success-icon").innerHTML}</span>`;
+  card.innerHTML = `${icon}<div class="toast-copy">${escapeHTML(message)}</div><button class="toast-close" type="button" aria-label="Dismiss notification">${$("#toast-close-icon").innerHTML}</button>`;
   const entry = { remaining: 5000, timer: null, started: 0, dismiss };
   function dismiss() {
     if (!notifications.has(card)) return;

@@ -26,7 +26,10 @@ class DeploymentTests(unittest.TestCase):
             self.assertIn("static/viewport.mjs", files)
             for illustration in ("folder", "board-back", "board-middle", "board-front"):
                 self.assertIn(f"static/assets/illustration-{illustration}.svg", files)
-            self.assertIn("static/assets/toast-close.svg", files)
+            html = (output / "static/index.html").read_text()
+            for icon in ("success", "error", "close"):
+                self.assertIn(f'id="toast-{icon}-icon"', html)
+                self.assertNotIn(f"static/assets/toast-{icon}.svg", files)
             self.assertIn("static/assets/uisfx.js", files)
             self.assertIn("static/assets/uisfx-LICENSE.txt", files)
             self.assertFalse(any(name.endswith((".mp3", ".ogg", ".map")) for name in files))
