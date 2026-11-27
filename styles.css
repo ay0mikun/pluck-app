@@ -984,7 +984,7 @@ dialog:hover > .close {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* Native checkbox semantics; the selected label supplies the visual highlight. */
+/* Native inputs retain selection and keyboard semantics behind the styled row. */
 .board-options input {
   appearance: none;
   flex: none;
@@ -999,7 +999,15 @@ dialog:hover > .close {
   background: transparent;
   cursor: inherit;
 }
-.board-options label:has(:checked) { color: #fefefe; }
+.board-options label:has(:checked) { color: #fefefe; --row-fill: #212121; }
+.board-options label:has(:checked)::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  background: url("assets/board-check.svg") center no-repeat;
+}
 .board-options label:hover,
 .board-options label:focus-within,
 .board-create:hover,
@@ -1607,10 +1615,9 @@ dialog,
 }
 :is(#confirm-delete, #delete-board)[data-holding] { color: #fefefe; background: rgb(255 56 60 / 12%); }
 
-/* Menus share compact rows and highlight the selected board without a checkmark. */
+/* Menus share compact rows and surfaces across board and account controls. */
 .board-picker-panel, .account-menu { background: #141414; border-color: #1a1a1a; border-radius: 20px; }
 .board-picker-footer, .account-menu .account-footer { border-top: 1px solid #1a1a1a; }
-.board-options label:has(:checked) { --row-fill: #212121; }
 #account-menu #logout { flex-direction: row; color: #ff383c; }
 #account-menu #logout:hover { --row-fill: rgb(255 56 60 / 14%); }
 .board-drawer { padding: 20px; border: 0; border-top: 2px solid #1a1a1a; border-radius: 40px; background: #111; }
